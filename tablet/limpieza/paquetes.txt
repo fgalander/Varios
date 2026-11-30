@@ -1,0 +1,38 @@
+# Apps que se sacan de la tablet (solo del usuario, NO se borran del sistema:
+# se recuperan con 3-restaurar). Una por línea. Las que no estén instaladas se saltean.
+# Para conservar alguna, ponerle # adelante.
+
+# --- Tiendas y promociones ---
+com.walmart.android
+com.amazon.mShop.android.shopping
+com.amazon.kindle
+com.ebay.mobile
+
+# --- Redes y streaming preinstalados ---
+com.facebook.katana
+com.facebook.appmanager
+com.facebook.services
+com.facebook.system
+com.netflix.mediaclient
+com.disney.disneyplus
+com.spotify.music
+com.zhiliaoapp.musically
+
+# --- Google que casi nadie usa en tablet ---
+com.google.android.videos
+com.google.android.apps.youtube.music
+com.google.android.apps.youtube.kids
+com.google.android.apps.kids.home
+com.google.android.apps.books
+com.google.android.play.games
+com.google.android.apps.magazines
+com.google.android.apps.podcasts
+com.google.android.apps.tachyon
+com.google.android.apps.subscriptions.red
+com.google.android.apps.chromecast.app
+com.google.android.projection.gearhead
+com.google.ar.core
+com.google.android.apps.wellbeing
+com.google.android.feedback
+com.google.android.apps.googleassistant
+com.google.android.apps.bard
