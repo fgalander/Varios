@@ -1,0 +1,84 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reloj Córdoba</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Reloj y clima de Córdoba. No usa Claude: la tablet pide el clima directo a Open-Meteo (gratis, sin clave). */
+:root{--bg:#0f0f10;--ink:#ece6da;--st:#8a857b;--ln:#2a2926;--br:#c9a66b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(1200px 700px at 20% 10%,#1a1918,var(--bg));color:var(--ink);font:300 17px/1.4 Jost,system-ui,sans-serif;padding:32px max(3.6vw,16px) 24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.l{display:flex;flex-direction:column;justify-content:center}
+.time{display:flex;align-items:flex-start;font:200 clamp(110px,15vw,200px)/.86 Jost;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.time .c{color:var(--br);animation:bl 2s steps(1) infinite;margin:0 -.02em}
+@keyframes bl{50%{opacity:.25}}
+.time .s{font:300 30px Jost;color:var(--st);letter-spacing:0;margin:22px 0 0 18px;font-variant-numeric:tabular-nums}
+.date{font:500 40px "Cormorant Garamond",serif;margin-top:18px}
+.city{font-size:15px;color:var(--st);margin-top:4px}
+.r{display:flex;flex-direction:column;justify-content:center}
+.lbl{font:400 13px Jost;color:var(--st);display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding-bottom:8px;margin-bottom:16px}
+.lbl b{font-weight:400;color:var(--br)}
+.now{display:grid;grid-template-columns:auto auto 1fr;gap:22px;align-items:center}
+.now svg{width:70px;height:70px}
+.now .t{font:200 84px/1 Jost}
+.now .d{font-size:20px}.now .d small{display:block;color:var(--st);font-size:14px;margin-top:2px}
+.hrs{display:grid;grid-template-columns:repeat(8,1fr);margin-top:24px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.hrs div{text-align:center;padding:10px 0;border-left:1px solid var(--ln);font-size:14px;color:var(--st)}
+.hrs div:first-child{border-left:0}
+.hrs svg{width:24px;height:24px;display:block;margin:5px auto}
+.hrs b{font:400 18px Jost;color:var(--ink)}
+.days{margin-top:16px;display:grid;gap:8px}
+.day{display:grid;grid-template-columns:60px 26px 30px 1fr 30px;gap:12px;align-items:center;font-size:16px}
+.day>span:first-child,.day .mn{color:var(--st)}.day .mn{text-align:right}
+.day svg{width:22px;height:22px}
+.rng{height:4px;background:var(--ln);border-radius:2px;position:relative}
+.rng i{position:absolute;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,#7d9fb0,var(--br))}
+.empty{color:var(--st);padding:20px 0}
+.fs{position:fixed;right:18px;bottom:12px;font:400 13px Jost;color:var(--st);background:transparent;border:1px solid var(--ln);padding:6px 12px;cursor:pointer}
+@media(max-width:800px){body{grid-template-columns:1fr;gap:24px;overflow:auto}.hrs{grid-template-columns:repeat(4,1fr)}.hrs div:nth-child(5){border-left:0}}
+</style></head><body>
+<section class="l">
+ <div class="time"><span id="hh">--</span><span class="c">:</span><span id="mm">--</span><span class="s" id="ss">--</span></div>
+ <div class="date" id="dt">&nbsp;</div>
+ <div class="city">Córdoba, Argentina</div>
+</section>
+<section class="r">
+ <div class="lbl">Clima<b id="upd"></b></div>
+ <div id="wx"><div class="empty">Buscando el pronóstico…</div></div>
+</section>
+<button class="fs" id="fs" type="button">Pantalla completa</button>
+<script>{
+const $=id=>document.getElementById(id),p2=v=>String(v).padStart(2,"0");
+const TZ="America/Argentina/Cordoba",local=d=>new Date(d.toLocaleString("en-US",{timeZone:TZ}));
+const DN=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MN=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],DC=["dom.","lun.","mar.","miér.","juev.","vier.","sáb."];
+function tick(){const n=local(new Date());$("hh").textContent=p2(n.getHours());$("mm").textContent=p2(n.getMinutes());$("ss").textContent=p2(n.getSeconds());$("dt").textContent=`${DN[n.getDay()]} ${n.getDate()} de ${MN[n.getMonth()]}`}
+tick();setInterval(tick,1000);
+$("fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+const br="#c9a66b",ink="#ece6da";
+const SUN=`<circle cx="20" cy="20" r="7" fill="none" stroke="${br}" stroke-width="1.5"/>`+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return`<line x1="${20+11*Math.cos(a)}" y1="${20+11*Math.sin(a)}" x2="${20+15*Math.cos(a)}" y2="${20+15*Math.sin(a)}" stroke="${br}" stroke-width="1.5" stroke-linecap="round"/>`}).join("");
+const CLOUD=`<path d="M12 28h17a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-2 10z" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const IC={sol:SUN,nube:CLOUD,
+ parcial:`<g transform="translate(-4 -5) scale(.8)">${SUN}</g><path d="M15 31h15a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-2 8z" fill="#0f0f10" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`,
+ lluvia:CLOUD+[14,20,26].map(x=>`<line x1="${x}" y1="31" x2="${x-2}" y2="36" stroke="#7d9fb0" stroke-width="1.5" stroke-linecap="round"/>`).join(""),
+ tormenta:CLOUD+`<path d="M21 29l-3 5h4l-3 5" fill="none" stroke="${br}" stroke-width="1.5"/>`,
+ luna:`<path d="M25 10a10 10 0 1 0 6 17 8 8 0 0 1-6-17z" fill="none" stroke="${ink}" stroke-width="1.5"/>`};
+const ic=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${IC[k]||IC.nube}</svg>`;
+const icono=(c,dia=1)=>c<=1?(dia?"sol":"luna"):c==2?(dia?"parcial":"luna"):c>=95?"tormenta":(c>=51&&c<=82)?"lluvia":"nube";
+const DESC={0:"Despejado",1:"Mayormente despejado",2:"Parcialmente nublado",3:"Nublado",45:"Niebla",48:"Niebla",51:"Llovizna",53:"Llovizna",55:"Llovizna",61:"Lluvia débil",63:"Lluvia",65:"Lluvia fuerte",80:"Chaparrones",81:"Chaparrones",82:"Chaparrones fuertes",95:"Tormenta",96:"Tormenta con granizo",99:"Tormenta con granizo"};
+const rumbo=g=>["norte","noreste","este","sureste","sur","suroeste","oeste","noroeste"][Math.round(g/45)%8];
+const R=Math.round;
+function render(D,when){
+ const c=D.current,d=D.daily,h=D.hourly,now=c.time;
+ const hrs=[];for(let i=0;i<h.time.length&&hrs.length<8;i++){if(h.time[i]>now&&+h.time[i].slice(11,13)%3==0)hrs.push(i)}
+ const ds=[1,2,3,4,5].filter(i=>i<d.time.length),lo=Math.min(...ds.map(i=>d.temperature_2m_min[i]))-2,hi=Math.max(...ds.map(i=>d.temperature_2m_max[i]))+2;
+ $("wx").innerHTML=`<div class="now">${ic(icono(c.weather_code,c.is_day))}<div class="t">${R(c.temperature_2m)}°</div><div class="d">${DESC[c.weather_code]||"Nublado"}<small>Máxima ${R(d.temperature_2m_max[0])}° · mínima ${R(d.temperature_2m_min[0])}°</small><small>Viento ${rumbo(c.wind_direction_10m)} ${R(c.wind_speed_10m)} km/h · humedad ${R(c.relative_humidity_2m)}%</small></div></div>`+
+ `<div class="hrs">${hrs.map(i=>`<div>${h.time[i].slice(11,13)} h${ic(icono(h.weather_code[i],h.is_day[i]))}<b>${R(h.temperature_2m[i])}°</b></div>`).join("")}</div>`+
+ `<div class="days">${ds.map(i=>{const mn=d.temperature_2m_min[i],mx=d.temperature_2m_max[i],wd=new Date(d.time[i]+"T12:00:00").getDay();return`<div class="day"><span>${DC[wd]}</span>${ic(icono(d.weather_code[i]))}<span class="mn">${R(mn)}°</span><div class="rng"><i style="left:${(mn-lo)/(hi-lo)*100}%;right:${(hi-mx)/(hi-lo)*100}%"></i></div><span>${R(mx)}°</span></div>`}).join("")}</div>`;
+ const t=local(new Date(when));$("upd").textContent=`actualizado ${p2(t.getHours())}:${p2(t.getMinutes())}`;
+}
+const URL="https://api.open-meteo.com/v1/forecast?latitude=-31.4135&longitude=-64.1811&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FArgentina%2FCordoba&forecast_days=6";
+try{const s=JSON.parse(localStorage.getItem("clima")||"null");if(s)render(s.D,s.when)}catch(e){}
+async function load(){try{const r=await fetch(URL);if(!r.ok)throw 0;const D=await r.json(),when=Date.now();render(D,when);try{localStorage.setItem("clima",JSON.stringify({D,when}))}catch(e){}}catch(e){if(!$("upd").textContent)$("wx").innerHTML=`<div class="empty">Sin conexión. Reintento en unos minutos.</div>`;setTimeout(load,300000)}}
+load();setInterval(load,1800000);
+}</script>
+</body></html>
