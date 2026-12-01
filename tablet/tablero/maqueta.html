@@ -1,123 +1,104 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Estación Claude</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cockpit HUD, always on, read from 2 m
-   IDEA a ship's bridge console: thin phosphor lines, corner brackets, segmented readouts
-   PICTURE the clock ring + the session telemetry rows
-   COLOUR black #03070a, phosphor cyan #39f3e0, amber #ffb020 needs you, violet #9d7bff Claude, dim #3c5a66
-   TYPE Orbitron for readouts, Rajdhani for text, Share Tech Mono for codes
-   LAYOUT 1280x800: top status rail; left clock+weather; right sessions; bottom rail usage/scheduled/artifacts */
-:root{--bg:#03070a;--ln:#12313a;--ln2:#1c4a55;--cy:#39f3e0;--am:#ffb020;--vi:#b49bff;--ink:#cfe9ee;--dim:#5d8794}
+/* VOICE: sophisticated object on a desk, like a fine watch dial or a hotel lobby board
+   IDEA watch face: hairline rules, one brass accent, generous space, large thin numerals
+   PICTURE the digital time in light numerals + a refined forecast strip
+   COLOUR graphite #0f0f10, ivory #ece6da, stone #8a857b, brass #c9a66b, sage #8fb3a0 working, rust #d4875e waiting
+   TYPE Jost 200-500 for numerals and text, Cormorant Garamond for the date
+   LAYOUT 1280x800: left 55% time+date+forecast, right sessions; bottom band three columns split by hairlines */
+:root{--bg:#0f0f10;--ink:#ece6da;--st:#8a857b;--ln:#2a2926;--br:#c9a66b;--ok:#8fb3a0;--wt:#d9925f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:500 17px/1.3 Rajdhani,sans-serif;padding:18px 22px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;overflow:hidden;
- background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
-.mono{font-family:"Share Tech Mono",monospace}
-.rail{display:flex;align-items:center;gap:26px;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2);padding:7px 4px;font:14px "Share Tech Mono",monospace;color:var(--dim);background:rgba(3,7,10,.85)}
-.rail b{color:var(--cy);font-weight:400}
-.rail .r{margin-left:auto}
-.live{display:inline-block;width:8px;height:8px;background:var(--cy);margin-right:8px;box-shadow:0 0 8px var(--cy);animation:bl 1.6s steps(2) infinite}
-@keyframes bl{50%{opacity:.2}}
-.main{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:14px}
-.fr{position:relative;background:rgba(5,14,18,.88);border:1px solid var(--ln2);padding:16px 18px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
-.fr::before,.fr::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cy)}
-.fr::before{top:6px;left:6px;border-right:0;border-bottom:0}
-.fr::after{bottom:6px;right:6px;border-left:0;border-top:0}
-.hd{display:flex;justify-content:space-between;font:13px "Share Tech Mono",monospace;color:var(--dim);letter-spacing:.06em;margin-bottom:10px}
-.hd b{color:var(--cy);font-weight:400}
-.clockw{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center}
-.ring{width:240px;height:240px}
-.time{font:700 64px/1 Orbitron,sans-serif;color:#eafffb;text-shadow:0 0 18px rgba(57,243,224,.55);font-variant-numeric:tabular-nums}
-.sec{font:500 22px Orbitron;color:var(--cy)}
-.date{font:600 22px Rajdhani;margin-top:8px;color:var(--ink)}
-.coord{font:13px "Share Tech Mono";color:var(--dim);margin-top:4px}
-.wx{margin-top:12px;border-top:1px dashed var(--ln2);padding-top:12px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end}
-.wx .t{font:700 50px/1 Orbitron;color:var(--am);text-shadow:0 0 14px rgba(255,176,32,.45)}
-.wx .d{font-size:18px}.wx .d small{display:block;color:var(--dim);font:13px "Share Tech Mono"}
-.spark{grid-column:1/-1;height:74px;width:100%;display:block}
-.days{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);font:13px "Share Tech Mono";color:var(--dim)}
-.days b{display:block;font:500 18px Orbitron;color:var(--ink)}
-.ses{display:grid;gap:8px}
-.s{display:grid;grid-template-columns:6px 1fr auto;gap:14px;align-items:center;padding:10px 12px;border:1px solid var(--ln);background:rgba(10,24,30,.7)}
-.s>i{align-self:stretch;background:var(--c);box-shadow:0 0 10px var(--c)}
-.s b{font:700 19px Rajdhani;display:block;color:#eafcff}
-.s small{font:13px "Share Tech Mono";color:var(--dim)}
-.st{font:13px "Share Tech Mono";color:var(--c);text-align:right;white-space:nowrap}
-.st span{display:block;color:var(--dim);margin-top:3px}
-.bar{height:3px;background:var(--ln);margin-top:7px;position:relative}
-.bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c);box-shadow:0 0 6px var(--c)}
-.cnt{display:flex;gap:22px;margin-bottom:12px}
-.cnt div{font:700 34px/1 Orbitron;color:var(--c)}
-.cnt span{display:block;font:12px "Share Tech Mono";color:var(--dim);margin-top:4px}
-.bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.meter{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0 6px}
-.meter i{height:16px;background:var(--ln)}
-.meter i.on{background:var(--vi);box-shadow:0 0 6px var(--vi)}
-.kv{display:flex;justify-content:space-between;font:14px "Share Tech Mono";color:var(--dim);padding:5px 0;border-top:1px solid var(--ln)}
-.kv b{color:var(--ink);font-weight:400}
-.tagx{position:fixed;right:24px;bottom:4px;font:11px "Share Tech Mono";color:var(--dim)}
+body{background:radial-gradient(1200px 700px at 20% 10%,#1a1918,var(--bg));color:var(--ink);font:300 17px/1.4 Jost,sans-serif;padding:34px 44px 26px;display:grid;grid-template-rows:1fr auto;gap:22px;overflow:hidden}
+.main{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:56px}
+.lbl{font:400 13px Jost;color:var(--st);letter-spacing:.04em;margin-bottom:14px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding-bottom:8px}
+.lbl b{font:400 13px Jost;color:var(--br)}
+.time{display:flex;align-items:flex-start;font:200 188px/.86 Jost;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:6px}
+.time .c{color:var(--br);animation:bl 2s steps(1) infinite;margin:0 -.02em}
+@keyframes bl{50%{opacity:.25}}
+.time .s{font:300 28px Jost;color:var(--st);letter-spacing:0;margin:22px 0 0 18px;font-variant-numeric:tabular-nums}
+.date{font:500 34px Cormorant Garamond,serif;margin-top:14px}
+.city{font-size:14px;color:var(--st);margin-top:2px}
+.wx{margin-top:30px}
+.now{display:grid;grid-template-columns:auto auto 1fr;gap:22px;align-items:center}
+.now svg{width:62px;height:62px}
+.now .t{font:200 64px/1 Jost}
+.now .d{font-size:18px}.now .d small{display:block;color:var(--st);font-size:14px}
+.hrs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:22px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.hrs div{text-align:center;padding:12px 0;border-left:1px solid var(--ln);font-size:14px;color:var(--st)}
+.hrs div:first-child{border-left:0}
+.hrs svg{width:26px;height:26px;display:block;margin:6px auto}
+.hrs b{font:400 20px Jost;color:var(--ink)}
+.days{margin-top:14px;display:grid;gap:7px}
+.day{display:grid;grid-template-columns:54px 32px 1fr 32px;gap:12px;align-items:center;font-size:15px}
+.day span:first-child{color:var(--st)}
+.day .mn{color:var(--st);text-align:right}
+.rng{height:4px;background:var(--ln);border-radius:2px;position:relative}
+.rng i{position:absolute;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,#7d9fb0,var(--br))}
+.ses .s{display:grid;grid-template-columns:10px 1fr auto;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--ln)}
+.ses .s i{width:8px;height:8px;border-radius:50%;background:var(--c);transform:translateY(-2px)}
+.ses b{font:400 21px Jost;display:block}
+.ses small{color:var(--st);font-size:14px}
+.ses .st{font-size:14px;color:var(--c);text-align:right;white-space:nowrap}
+.ses .st span{display:block;color:var(--st)}
+.cnt{display:flex;gap:34px;margin:4px 0 8px}
+.cnt div{font:200 52px/1 Jost;color:var(--c)}
+.cnt span{display:block;font:400 13px Jost;color:var(--st);margin-top:6px}
+.bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);padding-top:16px}
+.bot>div{padding:0 28px;border-left:1px solid var(--ln)}
+.bot>div:first-child{padding-left:0;border-left:0}
+.bot>div:last-child{padding-right:0}
+.bot .lbl{border:0;padding:0;margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.kv b{font-weight:400;color:var(--st);font-variant-numeric:tabular-nums}
+.use{height:3px;background:var(--ln);margin:10px 0 10px}
+.use i{display:block;height:100%;width:62%;background:var(--br)}
+.note{position:fixed;right:44px;top:12px;font-size:12px;color:#5d5a54}
 </style></head><body>
-<div class="rail"><span><span class="live"></span><b>ESTACIÓN CLAUDE</b></span><span>NODO TAB-08</span><span>RED <b>OK</b></span><span>SYNC <b id="sync">00:10</b></span><span class="r">MAQUETA · DATOS DE EJEMPLO</span></div>
+<div class="note">Maqueta · hora real de Córdoba, resto datos de ejemplo</div>
 <div class="main">
- <div class="fr">
-  <div class="hd"><span>// CRONO LOCAL</span><b>UTC−3</b></div>
-  <div class="clockw">
-   <svg class="ring" id="ring" viewBox="0 0 240 240"></svg>
-   <div><div class="time" id="hm">18:42</div><div class="sec mono" id="ss">:07</div>
-    <div class="date" id="dt">Martes 1 de diciembre</div>
-    <div class="coord">CÓRDOBA · 31°25′S 64°11′O · 390 m</div></div>
-  </div>
+ <div>
+  <div class="time"><span id="hh">08</span><span class="c">:</span><span id="mm">38</span><span class="s" id="ss">17</span></div>
+  <div class="date" id="dt">martes 1 de diciembre</div>
+  <div class="city">Córdoba, Argentina</div>
   <div class="wx">
-   <div class="t">29°</div><div class="d">Despejado, viento norte<small>MÁX 33° · MÍN 19° · HUM 38% · VIENTO N 14 km/h</small></div>
-   <svg class="spark" id="sp"></svg>
-   <div class="days"><div>MIÉ<b>34°</b></div><div>JUE<b>27°</b></div><div>VIE<b>25°</b></div><div>SÁB<b>30°</b></div></div>
+   <div class="now"><svg id="ic0" viewBox="0 0 40 40"></svg><div class="t">29°</div><div class="d">Despejado<small>Máxima 33° · mínima 19° · viento norte 14 km/h</small></div></div>
+   <div class="hrs" id="hrs"></div>
+   <div class="days" id="days"></div>
   </div>
  </div>
- <div class="fr">
-  <div class="hd"><span>// SESIONES CLAUDE</span><b>5 ACTIVAS</b></div>
-  <div class="cnt"><div style="--c:var(--cy)">2<span>TRABAJANDO</span></div><div style="--c:var(--am)">1<span>ESPERA TU OK</span></div><div style="--c:var(--dim)">2<span>TERMINADAS HOY</span></div></div>
-  <div class="ses" id="ses"></div>
+ <div class="ses">
+  <div class="lbl">Sesiones de Claude<b>hoy</b></div>
+  <div class="cnt"><div style="--c:var(--ok)">2<span>trabajando</span></div><div style="--c:var(--wt)">1<span>esperan tu OK</span></div><div style="--c:var(--st)">2<span>terminadas</span></div></div>
+  <div id="ses"></div>
  </div>
 </div>
 <div class="bot">
- <div class="fr"><div class="hd"><span>// USO SEMANAL</span><b>62%</b></div>
-  <div class="meter" id="mt"></div>
-  <div class="kv">REINICIA<b>JUE 09:00</b></div><div class="kv">SESIONES HOY<b>7</b></div></div>
- <div class="fr"><div class="hd"><span>// TAREAS PROGRAMADAS</span><b>3</b></div>
-  <div class="kv">Resumen de la mañana<b>08:41</b></div><div class="kv">Revisar repos<b>13:17</b></div><div class="kv">Respaldo semanal<b>DOM 22:00</b></div></div>
- <div class="fr"><div class="hd"><span>// ARTIFACTS RECIENTES</span><b>4</b></div>
-  <div class="kv">Tablero del taller<b>HOY</b></div><div class="kv">Presupuesto cliente<b>AYER</b></div><div class="kv">Guía de la tablet<b>LUN</b></div></div>
+ <div><div class="lbl">Uso de la semana<b>62 %</b></div><div class="use"><i></i></div><div class="kv">Se renueva<b>jueves 09:00</b></div></div>
+ <div><div class="lbl">Tareas programadas</div><div class="kv">Resumen de la mañana<b>08:41</b></div><div class="kv">Revisar repositorios<b>13:17</b></div></div>
+ <div><div class="lbl">Artifacts recientes</div><div class="kv">Tablero del taller<b>hoy</b></div><div class="kv">Presupuesto cliente<b>ayer</b></div></div>
 </div>
 <script>{
-const S=[
- {t:"Limpieza de la tablet",r:"fgalander/Varios",s:"TRABAJANDO",c:"var(--cy)",e:"14 min",p:70},
- {t:"Tablero del taller",r:"fgalander/Varios",s:"TRABAJANDO",c:"var(--cy)",e:"3 min",p:25},
- {t:"Firmware nodo v2.3",r:"fgalander/Roip",s:"ESPERA TU OK",c:"var(--am)",e:"hace 6 min",p:90},
- {t:"Informe de ventas",r:"sin repo",s:"TERMINADA",c:"var(--dim)",e:"11:20",p:100},
- {t:"Notas de la reunión",r:"sin repo",s:"TERMINADA",c:"var(--dim)",e:"09:05",p:100}];
-document.getElementById('ses').innerHTML=S.map(x=>`<div class="s" style="--c:${x.c}"><i></i><div><b>${x.t}</b><small>${x.r}</small><div class="bar" style="--p:${x.p}%"></div></div><div class="st">${x.s}<span>${x.e}</span></div></div>`).join('');
-document.getElementById('mt').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<12?'on':''}"></i>`).join('');
-const H=[19,19,20,23,26,29,31,33,32,30,26,22],sp=document.getElementById('sp');
-const dsp=()=>{const W=sp.clientWidth,Hh=sp.clientHeight,mn=17,mx=35,x=i=>8+i*(W-16)/(H.length-1),y=v=>Hh-14-(v-mn)/(mx-mn)*(Hh-24);
- const pts=H.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
- sp.innerHTML=`<polyline points="${pts}" fill="none" stroke="#ffb020" stroke-width="2"/>`+H.map((v,i)=>i%3==0?`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#ffb020"/><text x="${x(i)}" y="${Hh-1}" fill="#5d8794" font-family="Share Tech Mono" font-size="11" text-anchor="middle">${String(6+i*1.5|0).padStart(2,'0')}h</text>`:'').join('')};
-const ro=new ResizeObserver(dsp);ro.observe(sp);
-const ring=document.getElementById('ring');
-const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const tick=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Cordoba'}));
- const h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();
- document.getElementById('hm').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
- document.getElementById('ss').textContent=':'+String(s).padStart(2,'0');
- document.getElementById('dt').textContent=DN[n.getDay()]+' '+n.getDate()+' de '+MN[n.getMonth()];
- let g='';for(let i=0;i<60;i++){const a=i/60*2*Math.PI-Math.PI/2,on=i<=s,r1=i%5?104:98,r2=114;
-  g+=`<line x1="${120+r1*Math.cos(a)}" y1="${120+r1*Math.sin(a)}" x2="${120+r2*Math.cos(a)}" y2="${120+r2*Math.sin(a)}" stroke="${on?'#39f3e0':'#1c4a55'}" stroke-width="${i%5?2:3}"/>`}
- const ha=((h%12)+m/60)/12*2*Math.PI-Math.PI/2,ma=(m/60)*2*Math.PI-Math.PI/2;
- g+=`<circle cx="120" cy="120" r="84" fill="none" stroke="#12313a"/><circle cx="120" cy="120" r="62" fill="none" stroke="#12313a" stroke-dasharray="2 6"/>`;
- g+=`<line x1="120" y1="120" x2="${120+50*Math.cos(ha)}" y2="${120+50*Math.sin(ha)}" stroke="#cfe9ee" stroke-width="4"/>`;
- g+=`<line x1="120" y1="120" x2="${120+76*Math.cos(ma)}" y2="${120+76*Math.sin(ma)}" stroke="#39f3e0" stroke-width="2"/><circle cx="120" cy="120" r="5" fill="#03070a" stroke="#39f3e0" stroke-width="2"/>`;
- ring.innerHTML=g};
+const ink='#ece6da',br='#c9a66b';
+const sun=`<circle cx="20" cy="20" r="7" fill="none" stroke="${br}" stroke-width="1.5"/>`+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<line x1="${20+11*Math.cos(a)}" y1="${20+11*Math.sin(a)}" x2="${20+15*Math.cos(a)}" y2="${20+15*Math.sin(a)}" stroke="${br}" stroke-width="1.5" stroke-linecap="round"/>`}).join('');
+const cloud=`<path d="M12 28h17a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-2 10z" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const part=`<g transform="translate(-4 -5) scale(.8)">${sun}</g>`+`<path d="M15 31h15a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-2 8z" fill="#0f0f10" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const moon=`<path d="M25 10a10 10 0 1 0 6 17 8 8 0 0 1-6-17z" fill="none" stroke="${ink}" stroke-width="1.5"/>`;
+const IC={sun,cloud,part,moon};
+document.getElementById('ic0').innerHTML=sun;
+const H=[["09",21,"sun"],["12",27,"sun"],["15",32,"sun"],["18",31,"part"],["21",25,"part"],["00",21,"moon"]];
+document.getElementById('hrs').innerHTML=H.map(h=>`<div>${h[0]} h<svg viewBox="0 0 40 40">${IC[h[2]]}</svg><b>${h[1]}°</b></div>`).join('');
+const D=[["miér.",21,34,"sun"],["juev.",18,27,"cloud"],["vier.",16,25,"part"],["sáb.",17,30,"sun"]],lo=14,hi=36;
+document.getElementById('days').innerHTML=D.map(d=>`<div class="day"><span>${d[0]}</span><svg viewBox="0 0 40 40" width="24" height="24">${IC[d[3]]}</svg><div style="display:grid;grid-template-columns:28px 1fr 28px;gap:10px;align-items:center"><span class="mn">${d[1]}°</span><div class="rng"><i style="left:${(d[1]-lo)/(hi-lo)*100}%;right:${(hi-d[2])/(hi-lo)*100}%"></i></div><span>${d[2]}°</span></div></div>`).join('');
+document.querySelectorAll('.day').forEach(e=>e.style.gridTemplateColumns='54px 28px 1fr');
+const S=[["Limpieza de la tablet","fgalander/Varios","trabajando","14 min","var(--ok)"],["Tablero del taller","fgalander/Varios","trabajando","3 min","var(--ok)"],["Firmware nodo v2.3","fgalander/Roip","espera tu OK","hace 6 min","var(--wt)"],["Informe de ventas","sin repositorio","terminada","11:20","var(--st)"],["Notas de la reunión","sin repositorio","terminada","09:05","var(--st)"]];
+document.getElementById('ses').innerHTML=S.map(s=>`<div class="s" style="--c:${s[4]}"><i></i><div><b>${s[0]}</b><small>${s[1]}</small></div><div class="st">${s[2]}<span>${s[3]}</span></div></div>`).join('');
+const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const tick=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Cordoba'})),p=v=>String(v).padStart(2,'0');
+ hh.textContent=p(n.getHours());mm.textContent=p(n.getMinutes());ss.textContent=p(n.getSeconds());dt.textContent=`${DN[n.getDay()]} ${n.getDate()} de ${MN[n.getMonth()]}`};
+const hh=document.getElementById('hh'),mm=document.getElementById('mm'),ss=document.getElementById('ss'),dt=document.getElementById('dt');
 tick();setInterval(tick,1000);
 }</script>
 </body></html>
