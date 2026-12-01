@@ -1,0 +1,162 @@
+<title>Estación Claude</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sophisticated desk object, like a fine watch dial
+   IDEA watch face: hairline rules, one brass accent, large thin numerals
+   PICTURE the digital time + the live list of Claude sessions
+   COLOUR graphite #0f0f10, ivory #ece6da, stone #8a857b, brass #c9a66b, sage working, terracotta waiting
+   TYPE Jost 200-500, Cormorant Garamond for the date
+   LAYOUT tablet landscape: left 44% time, date, weather, scheduled; right 56% sessions. Phone: stacked */
+:root{color-scheme:dark;--bg:#0f0f10;--ink:#ece6da;--st:#8a857b;--ln:#2a2926;--br:#c9a66b;--ok:#8fb3a0;--wt:#d9925f;--rv:#c9a66b;--er:#d46a6a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 700px at 20% 10%,#1a1918,var(--bg)) fixed,var(--bg);color:var(--ink);font:300 17px/1.4 Jost,system-ui,sans-serif;padding:30px max(3.4vw,16px,env(safe-area-inset-right,0px)) 24px max(3.4vw,16px,env(safe-area-inset-left,0px));overflow-x:clip}
+.main{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:52px;min-height:calc(100% - 10px)}
+.lbl{font:400 13px Jost;color:var(--st);letter-spacing:.03em;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ln);padding-bottom:8px}
+.lbl b{font:400 13px Jost;color:var(--br)}
+.time{display:flex;align-items:flex-start;font:200 clamp(96px,12.5vw,160px)/.86 Jost;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:4px}
+.time .c{color:var(--br);animation:bl 2s steps(1) infinite;margin:0 -.02em}
+@keyframes bl{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.time .c{animation:none}}
+.time .s{font:300 26px Jost;color:var(--st);letter-spacing:0;margin:18px 0 0 16px;font-variant-numeric:tabular-nums}
+.date{font:500 30px "Cormorant Garamond",serif;margin-top:14px}
+.city{font-size:14px;color:var(--st);margin-top:2px}
+.wx{margin-top:22px}
+.now{display:grid;grid-template-columns:auto auto 1fr;gap:20px;align-items:center}
+.now svg{width:44px;height:44px}
+.now .t{font:200 46px/1 Jost}
+.now .d{font-size:16px}.now .d small{display:block;color:var(--st);font-size:13px}
+.hrs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:14px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.hrs div{text-align:center;padding:7px 0;border-left:1px solid var(--ln);font-size:14px;color:var(--st)}
+.hrs div:first-child{border-left:0}
+.hrs svg{width:20px;height:20px;display:block;margin:3px auto}
+.hrs b{font:400 16px Jost;color:var(--ink)}
+.days{margin-top:10px;display:grid;gap:4px}
+.day{display:grid;grid-template-columns:54px 28px 28px 1fr 28px;gap:10px;align-items:center;font-size:14px}
+.day>span:first-child,.day .mn{color:var(--st)}
+.day .mn{text-align:right}
+.rng{height:4px;background:var(--ln);border-radius:2px;position:relative}
+.rng i{position:absolute;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,#7d9fb0,var(--br))}
+.empty{color:var(--st);font-size:15px;padding:10px 0}
+.side{margin-top:22px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:3px 0}
+.kv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv b{font-weight:400;color:var(--st);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt{display:flex;gap:34px;margin:4px 0 6px;flex-wrap:wrap}
+.cnt div{font:200 68px/1 Jost;color:var(--c)}
+.cnt span{display:block;font:400 14px Jost;color:var(--st);margin-top:6px}
+.s{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--ln);color:inherit;text-decoration:none}
+.s i{width:10px;height:10px;border-radius:50%;background:var(--c);transform:translateY(-3px)}
+.s.w i{box-shadow:0 0 0 0 var(--c);animation:pu 2.4s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px transparent}}
+@media(prefers-reduced-motion:reduce){.s.w i{animation:none}}
+.s b{font:400 26px/1.2 Jost;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s em{display:block;font-style:normal;font-size:15px;color:#b9b2a5;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{font-size:16px;color:var(--c);text-align:right;white-space:nowrap}
+.st span{display:block;color:var(--st);font-size:14px}
+.msg{border:1px solid var(--ln);padding:16px 18px;color:#b9b2a5;font-size:16px;margin-top:10px}
+.msg button,.fs{font:400 15px Jost;color:var(--bg);background:var(--br);border:0;padding:10px 16px;margin-top:12px;cursor:pointer;min-height:44px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:13px;color:#6d6a63}
+.fs{background:transparent;color:var(--st);border:1px solid var(--ln);margin:0;padding:6px 12px;min-height:36px}
+.fs:hover,.msg button:hover{filter:brightness(1.15)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr);gap:30px}.s b{font-size:21px}.cnt div{font-size:52px}}
+@media(max-width:420px){.hrs{grid-template-columns:repeat(3,1fr)}.hrs div:nth-child(4){border-left:0}.cnt{gap:22px}}
+</style>
+<div class="main">
+ <section>
+  <div class="time" aria-label="Hora"><span id="hh">--</span><span class="c">:</span><span id="mm">--</span><span class="s" id="ss">--</span></div>
+  <div class="date" id="dt">&nbsp;</div>
+  <div class="city">Córdoba, Argentina</div>
+  <div class="wx" id="wx"><div class="empty">Clima: esperando datos…</div></div>
+  <div class="side">
+   <div class="lbl">Tareas programadas<b id="trgN"></b></div>
+   <div id="trg"><div class="empty">Cargando…</div></div>
+  </div>
+ </section>
+ <section>
+  <div class="lbl">Sesiones de Claude<b id="upd">conectando…</b></div>
+  <div class="cnt" id="cnt"></div>
+  <div id="ses"><div class="empty">Cargando tus sesiones…</div></div>
+  <div class="foot"><span id="note"></span><button class="fs" id="fs" type="button">Pantalla completa</button></div>
+ </section>
+</div>
+<script>{
+const SRV="Claude Code Remote";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TZ="America/Argentina/Cordoba";
+const local=d=>new Date(d.toLocaleString("en-US",{timeZone:TZ}));
+const p2=v=>String(v).padStart(2,"0");
+const DN=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MN=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const hm=d=>{const n=local(d);return p2(n.getHours())+":"+p2(n.getMinutes())};
+function tick(){const n=local(new Date());$("hh").textContent=p2(n.getHours());$("mm").textContent=p2(n.getMinutes());$("ss").textContent=p2(n.getSeconds());$("dt").textContent=`${DN[n.getDay()]} ${n.getDate()} de ${MN[n.getMonth()]}`}
+tick();setInterval(tick,1000);
+$("fs").addEventListener("click",()=>{const e=document.documentElement;(document.fullscreenElement?document.exitFullscreen():e.requestFullscreen?.())?.catch?.(()=>{})});
+const ago=iso=>{const m=Math.round((Date.now()-Date.parse(iso))/60000);if(!isFinite(m))return"";if(m<1)return"recién";if(m<60)return`hace ${m} min`;const h=Math.round(m/60);if(h<24)return`hace ${h} h`;const d=Math.round(h/24);return d==1?"ayer":`hace ${d} días`};
+
+/* ---------- iconos del clima ---------- */
+const br="#c9a66b",ink="#ece6da";
+const SUN=`<circle cx="20" cy="20" r="7" fill="none" stroke="${br}" stroke-width="1.5"/>`+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return`<line x1="${20+11*Math.cos(a)}" y1="${20+11*Math.sin(a)}" x2="${20+15*Math.cos(a)}" y2="${20+15*Math.sin(a)}" stroke="${br}" stroke-width="1.5" stroke-linecap="round"/>`}).join("");
+const CLOUD=`<path d="M12 28h17a6 6 0 0 0 0-12 8 8 0 0 0-15 2 5 5 0 0 0-2 10z" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const IC={sol:SUN,nube:CLOUD,
+ parcial:`<g transform="translate(-4 -5) scale(.8)">${SUN}</g><path d="M15 31h15a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-2 8z" fill="#0f0f10" stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/>`,
+ lluvia:CLOUD+[14,20,26].map(x=>`<line x1="${x}" y1="31" x2="${x-2}" y2="36" stroke="#7d9fb0" stroke-width="1.5" stroke-linecap="round"/>`).join(""),
+ tormenta:CLOUD+`<path d="M21 29l-3 5h4l-3 5" fill="none" stroke="${br}" stroke-width="1.5"/>`,
+ luna:`<path d="M25 10a10 10 0 1 0 6 17 8 8 0 0 1-6-17z" fill="none" stroke="${ink}" stroke-width="1.5"/>`};
+const ic=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${IC[k]||IC.nube}</svg>`;
+const num=v=>Math.round(Number(v));
+function renderWx(w){
+ if(!w||!w.actual){$("wx").innerHTML=`<div class="empty">Clima: todavía sin datos.</div>`;return}
+ const a=w.actual,hs=(w.horas||[]).slice(0,6),ds=(w.dias||[]).slice(0,4);
+ const lo=Math.min(...ds.map(d=>num(d.min)),99)-2,hi=Math.max(...ds.map(d=>num(d.max)),-99)+2;
+ $("wx").innerHTML=`<div class="now">${ic(a.icono)}<div class="t">${num(a.temp)}°</div><div class="d">${esc(a.desc)}<small>Máxima ${num(a.max)}° · mínima ${num(a.min)}°${a.viento?" · "+esc(a.viento):""}</small></div></div>`+
+ (hs.length?`<div class="hrs">${hs.map(h=>`<div>${esc(h.h)} h${ic(h.icono)}<b>${num(h.t)}°</b></div>`).join("")}</div>`:"")+
+ (ds.length?`<div class="days">${ds.map(d=>`<div class="day"><span>${esc(d.d)}</span>${ic(d.icono).replace("<svg","<svg width=\"20\" height=\"20\"")}<span class="mn">${num(d.min)}°</span><div class="rng"><i style="left:${(num(d.min)-lo)/(hi-lo)*100}%;right:${(hi-num(d.max))/(hi-lo)*100}%"></i></div><span>${num(d.max)}°</span></div>`).join("")}</div>`:"")+
+ (w.actualizado?`<div class="city" style="margin-top:6px">Pronóstico de las ${esc(hm(new Date(w.actualizado)))}</div>`:"");
+}
+(async()=>{try{const db=await window.claude?.use?.("db");if(!db){renderWx(null);return}
+ const t=setTimeout(()=>renderWx(null),10000);
+ db.doc("clima/cordoba").onSnapshot(s=>{clearTimeout(t);renderWx(s&&(s.data?s.data():s))},()=>{clearTimeout(t);renderWx(null)});
+}catch{renderWx(null)}})();
+
+/* ---------- sesiones y tareas programadas ---------- */
+const ST={WORKING:["trabajando","var(--ok)","w"],BLOCKED:["espera tu respuesta","var(--wt)",""],REVIEW_READY:["lista para revisar","var(--rv)",""],COMPLETED:["terminada","var(--st)",""],FAILED:["con error","var(--er)",""]};
+const bucket=s=>{const b=String(s.status_bucket||"").replace("SESSION_STATUS_BUCKET_","");return ST[b]?b:(String(s.session_status||"").includes("RUNNING")?"WORKING":"COMPLETED")};
+const pick=r=>{let p=r?.payload;if(typeof p==="string"){const i=p.indexOf("{"),j=p.lastIndexOf("}");try{p=JSON.parse(p.slice(i,j+1))}catch{p=null}}return p?.ccr?.data||p?.data||p?.sessions||p?.triggers||(Array.isArray(p)?p:null)};
+let last=0;
+function renderSes(list){
+ list=list.slice().sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
+ const c={WORKING:0,BLOCKED:0,DONE:0};list.forEach(s=>{const b=bucket(s);if(b=="WORKING")c.WORKING++;else if(b=="BLOCKED")c.BLOCKED++;else if(Date.now()-Date.parse(s.updated_at)<864e5)c.DONE++});
+ $("cnt").innerHTML=`<div style="--c:var(--ok)">${c.WORKING}<span>trabajando</span></div><div style="--c:var(--wt)">${c.BLOCKED}<span>esperan tu respuesta</span></div><div style="--c:var(--st)">${c.DONE}<span>terminadas hoy</span></div>`;
+ const rows=list.slice(0,6);
+ $("ses").innerHTML=rows.length?rows.map(s=>{const[t,col,cl]=ST[bucket(s)],sum=s.post_turn_summary?.needs_action||s.post_turn_summary?.recent_action||"";
+  const id=String(s.id||"");const href=/^session_[A-Za-z0-9]+$/.test(id)?`https://claude.ai/code/${id}`:"#";
+  return`<a class="s ${cl}" style="--c:${col}" href="${href}"><i></i><div><b>${esc(s.title||"Sesión sin título")}</b>${sum?`<em>${esc(sum)}</em>`:""}</div><div class="st">${t}<span>${esc(ago(s.updated_at))}</span></div></a>`}).join(""):`<div class="empty">No hay sesiones recientes.</div>`;
+ last=Date.now();$("upd").textContent="actualizado "+hm(new Date());$("note").textContent="";
+}
+function renderTrg(list){
+ $("trgN").textContent=list.length?String(list.length):"";
+ $("trg").innerHTML=list.length?list.slice(0,4).map(t=>`<div class="kv"><span>${esc(t.name||"Tarea")}</span><b>${t.enabled===false?"pausada":t.next_run_at?esc(hm(new Date(t.next_run_at))):"—"}</b></div>`).join(""):`<div class="empty">No tenés tareas programadas.</div>`;
+}
+function showErr(where,e,retry){
+ const code=e?.code||"upstream_error";let txt,btn="";
+ if(code=="server_not_connected"||code=="needs_reauth")txt="Para ver tus sesiones, conectá “Claude Code Remote” en claude.ai → Configuración → Conectores.";
+ else if(code=="not_in_manifest"||code=="approval_required"||code=="consent_required"){txt="Falta tu permiso para que el tablero lea tus sesiones.";btn=`<button type="button">Permitir</button>`}
+ else if(code=="not_granted"||code=="capability_disabled"||code=="capability_removed")txt="Abrí este tablero dentro de claude.ai para ver tus sesiones.";
+ else if(code=="tool_error")txt="Claude Code respondió con un error: "+esc(e.message||"");
+ else{ if(last){$("upd").textContent="sin conexión · último dato "+hm(new Date(last));return}txt="No se pudo conectar. Reintento en un minuto."}
+ const box=$(where);box.innerHTML=`<div class="msg">${txt}${btn}</div>`;
+ box.querySelector("button")?.addEventListener("click",retry);
+}
+(async()=>{
+ const mcp=await window.claude?.use?.("mcp");
+ if(!mcp){showErr("ses",{code:"not_granted"});$("trg").innerHTML=`<div class="empty">No disponible fuera de claude.ai.</div>`;$("upd").textContent="";return}
+ const watch=(tool,input,ok,where)=>mcp.watchTool(SRV,tool,input,ev=>{
+  if(ev.type=="data"){const l=pick(ev.result);if(l)ok(l);else showErr(where,{code:"tool_error",message:"respuesta inesperada"})}
+  else showErr(where,ev.error,async()=>{try{const r=await mcp.callTool(SRV,tool,input);const l=pick(r);if(l)ok(l)}catch(e){showErr(where,e)}})
+ },{refetchInterval:60000,cache:{staleTime:30000,gcTime:600000}});
+ watch("list_sessions",{limit:20,mine:true},renderSes,"ses");
+ watch("list_triggers",{limit:20},renderTrg,"trg");
+})();
+}</script>
