@@ -1,38 +1,32 @@
-# Apps que se sacan de la tablet (solo del usuario, NO se borran del sistema:
-# se recuperan con 3-restaurar). Una por línea. Las que no estén instaladas se saltean.
+# onn 8" (100135923, Android 15, 3 GB RAM). Lista armada con el informe real de la tablet.
+# Se sacan solo del usuario (no se borran del sistema): se recuperan con 3-restaurar.bat.
 # Para conservar alguna, ponerle # adelante.
 
-# --- Tiendas y promociones ---
-com.walmart.android
-com.amazon.mShop.android.shopping
-com.amazon.kindle
-com.ebay.mobile
+# --- Las que más memoria comen sin aportar ---
+com.google.android.googlequicksearchbox
+com.google.android.apps.googleassistant
+com.google.android.apps.wellbeing
+com.google.android.as
+com.google.android.as.oss
 
-# --- Redes y streaming preinstalados ---
-com.facebook.katana
-com.facebook.appmanager
-com.facebook.services
-com.facebook.system
-com.netflix.mediaclient
-com.disney.disneyplus
-com.spotify.music
-com.zhiliaoapp.musically
-
-# --- Google que casi nadie usa en tablet ---
-com.google.android.videos
-com.google.android.apps.youtube.music
+# --- Google que no se usa en esta tablet ---
 com.google.android.apps.youtube.kids
-com.google.android.apps.kids.home
+com.google.android.apps.youtube.music
+com.google.android.videos
 com.google.android.apps.books
 com.google.android.play.games
-com.google.android.apps.magazines
-com.google.android.apps.podcasts
 com.google.android.apps.tachyon
 com.google.android.apps.subscriptions.red
-com.google.android.apps.chromecast.app
-com.google.android.projection.gearhead
-com.google.ar.core
-com.google.android.apps.wellbeing
+com.google.android.apps.kids.home
+com.google.android.apps.walletnfcrel
+com.google.android.apps.messaging
+com.google.android.apps.safetyhub
 com.google.android.feedback
-com.google.android.apps.googleassistant
-com.google.android.apps.bard
+com.google.ambient.streaming
+com.google.android.apps.restore
+com.google.android.apps.carrier.carrierwifi
+
+# --- Walmart / varios ---
+com.walmart.setup
+com.android.egg
+com.android.wallpaper.livepicker
