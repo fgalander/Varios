@@ -11,49 +11,47 @@
 :root{--bg:#0f0f10;--ink:#ece6da;--st:#8a857b;--ln:#2a2926;--br:#c9a66b;--ok:#8fb3a0;--wt:#d9925f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(1200px 700px at 20% 10%,#1a1918,var(--bg));color:var(--ink);font:300 17px/1.4 Jost,sans-serif;padding:34px 44px 26px;display:grid;grid-template-rows:1fr auto;gap:22px;overflow:hidden}
-.main{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:56px}
+body{background:radial-gradient(1200px 700px at 20% 10%,#1a1918,var(--bg));color:var(--ink);font:300 17px/1.4 Jost,sans-serif;padding:34px 44px 26px;overflow:hidden}
+.main{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:52px}
 .lbl{font:400 13px Jost;color:var(--st);letter-spacing:.04em;margin-bottom:14px;display:flex;justify-content:space-between;border-bottom:1px solid var(--ln);padding-bottom:8px}
-.lbl b{font:400 13px Jost;color:var(--br)}
-.time{display:flex;align-items:flex-start;font:200 188px/.86 Jost;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:6px}
+.lbl b,.ses .lbl b{font:400 13px Jost;color:var(--br)}
+.time{display:flex;align-items:flex-start;font:200 160px/.86 Jost;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:6px}
 .time .c{color:var(--br);animation:bl 2s steps(1) infinite;margin:0 -.02em}
 @keyframes bl{50%{opacity:.25}}
 .time .s{font:300 28px Jost;color:var(--st);letter-spacing:0;margin:22px 0 0 18px;font-variant-numeric:tabular-nums}
-.date{font:500 34px Cormorant Garamond,serif;margin-top:14px}
+.date{font:500 30px Cormorant Garamond,serif;margin-top:14px}
 .city{font-size:14px;color:var(--st);margin-top:2px}
-.wx{margin-top:30px}
+.wx{margin-top:22px}
 .now{display:grid;grid-template-columns:auto auto 1fr;gap:22px;align-items:center}
-.now svg{width:62px;height:62px}
-.now .t{font:200 64px/1 Jost}
-.now .d{font-size:18px}.now .d small{display:block;color:var(--st);font-size:14px}
-.hrs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:22px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
-.hrs div{text-align:center;padding:12px 0;border-left:1px solid var(--ln);font-size:14px;color:var(--st)}
+.now svg{width:44px;height:44px}
+.now .t{font:200 46px/1 Jost}
+.now .d{font-size:16px}.now .d small{display:block;color:var(--st);font-size:13px}
+.hrs{display:grid;grid-template-columns:repeat(6,1fr);margin-top:14px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.hrs div{text-align:center;padding:7px 0;border-left:1px solid var(--ln);font-size:14px;color:var(--st)}
 .hrs div:first-child{border-left:0}
-.hrs svg{width:26px;height:26px;display:block;margin:6px auto}
-.hrs b{font:400 20px Jost;color:var(--ink)}
-.days{margin-top:14px;display:grid;gap:7px}
-.day{display:grid;grid-template-columns:54px 32px 1fr 32px;gap:12px;align-items:center;font-size:15px}
+.hrs svg{width:20px;height:20px;display:block;margin:3px auto}
+.hrs b{font:400 16px Jost;color:var(--ink)}
+.days{margin-top:10px;display:grid;gap:4px}
+.day{display:grid;grid-template-columns:54px 32px 1fr 32px;gap:12px;align-items:center;font-size:14px}
 .day span:first-child{color:var(--st)}
 .day .mn{color:var(--st);text-align:right}
 .rng{height:4px;background:var(--ln);border-radius:2px;position:relative}
 .rng i{position:absolute;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,#7d9fb0,var(--br))}
-.ses .s{display:grid;grid-template-columns:10px 1fr auto;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--ln)}
-.ses .s i{width:8px;height:8px;border-radius:50%;background:var(--c);transform:translateY(-2px)}
-.ses b{font:400 21px Jost;display:block}
-.ses small{color:var(--st);font-size:14px}
-.ses .st{font-size:14px;color:var(--c);text-align:right;white-space:nowrap}
+.ses .s{display:grid;grid-template-columns:12px 1fr auto;gap:18px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--ln)}
+.ses .s i{width:10px;height:10px;border-radius:50%;background:var(--c);transform:translateY(-2px)}
+.ses b{font:400 26px Jost;display:block}
+.ses small{color:var(--st);font-size:15px}.ses em{display:block;font-style:normal;font-size:15px;color:#b9b2a5;margin-top:2px}
+.ses .st{font-size:16px;color:var(--c);text-align:right;white-space:nowrap}
 .ses .st span{display:block;color:var(--st)}
 .cnt{display:flex;gap:34px;margin:4px 0 8px}
-.cnt div{font:200 52px/1 Jost;color:var(--c)}
-.cnt span{display:block;font:400 13px Jost;color:var(--st);margin-top:6px}
-.bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);padding-top:16px}
-.bot>div{padding:0 28px;border-left:1px solid var(--ln)}
-.bot>div:first-child{padding-left:0;border-left:0}
-.bot>div:last-child{padding-right:0}
-.bot .lbl{border:0;padding:0;margin-bottom:8px}
-.kv{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.cnt div{font:200 68px/1 Jost;color:var(--c)}
+.cnt span{display:block;font:400 14px Jost;color:var(--st);margin-top:6px}
+.bot{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:22px;border-top:1px solid var(--ln);padding-top:14px}
+.bot .u{grid-column:1/-1}
+.bot .lbl{border:0;padding:0;margin-bottom:6px}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:2px 0}
 .kv b{font-weight:400;color:var(--st);font-variant-numeric:tabular-nums}
-.use{height:3px;background:var(--ln);margin:10px 0 10px}
+.use{height:3px;background:var(--ln);margin:2px 0 0}
 .use i{display:block;height:100%;width:62%;background:var(--br)}
 .note{position:fixed;right:44px;top:12px;font-size:12px;color:#5d5a54}
 </style></head><body>
@@ -68,17 +66,17 @@ body{background:radial-gradient(1200px 700px at 20% 10%,#1a1918,var(--bg));color
    <div class="hrs" id="hrs"></div>
    <div class="days" id="days"></div>
   </div>
+  <div class="bot">
+   <div class="u"><div class="lbl">Uso de la semana<b>62 % · se renueva jueves 09:00</b></div><div class="use"><i></i></div></div>
+   <div><div class="lbl">Tareas programadas</div><div class="kv">Resumen de la mañana<b>08:41</b></div><div class="kv">Revisar repositorios<b>13:17</b></div></div>
+   <div><div class="lbl">Artifacts recientes</div><div class="kv">Tablero del taller<b>hoy</b></div><div class="kv">Presupuesto cliente<b>ayer</b></div></div>
+  </div>
  </div>
  <div class="ses">
   <div class="lbl">Sesiones de Claude<b>hoy</b></div>
   <div class="cnt"><div style="--c:var(--ok)">2<span>trabajando</span></div><div style="--c:var(--wt)">1<span>esperan tu OK</span></div><div style="--c:var(--st)">2<span>terminadas</span></div></div>
   <div id="ses"></div>
  </div>
-</div>
-<div class="bot">
- <div><div class="lbl">Uso de la semana<b>62 %</b></div><div class="use"><i></i></div><div class="kv">Se renueva<b>jueves 09:00</b></div></div>
- <div><div class="lbl">Tareas programadas</div><div class="kv">Resumen de la mañana<b>08:41</b></div><div class="kv">Revisar repositorios<b>13:17</b></div></div>
- <div><div class="lbl">Artifacts recientes</div><div class="kv">Tablero del taller<b>hoy</b></div><div class="kv">Presupuesto cliente<b>ayer</b></div></div>
 </div>
 <script>{
 const ink='#ece6da',br='#c9a66b';
@@ -91,10 +89,10 @@ document.getElementById('ic0').innerHTML=sun;
 const H=[["09",21,"sun"],["12",27,"sun"],["15",32,"sun"],["18",31,"part"],["21",25,"part"],["00",21,"moon"]];
 document.getElementById('hrs').innerHTML=H.map(h=>`<div>${h[0]} h<svg viewBox="0 0 40 40">${IC[h[2]]}</svg><b>${h[1]}°</b></div>`).join('');
 const D=[["miér.",21,34,"sun"],["juev.",18,27,"cloud"],["vier.",16,25,"part"],["sáb.",17,30,"sun"]],lo=14,hi=36;
-document.getElementById('days').innerHTML=D.map(d=>`<div class="day"><span>${d[0]}</span><svg viewBox="0 0 40 40" width="24" height="24">${IC[d[3]]}</svg><div style="display:grid;grid-template-columns:28px 1fr 28px;gap:10px;align-items:center"><span class="mn">${d[1]}°</span><div class="rng"><i style="left:${(d[1]-lo)/(hi-lo)*100}%;right:${(hi-d[2])/(hi-lo)*100}%"></i></div><span>${d[2]}°</span></div></div>`).join('');
+document.getElementById('days').innerHTML=D.map(d=>`<div class="day"><span>${d[0]}</span><svg viewBox="0 0 40 40" width="20" height="20">${IC[d[3]]}</svg><div style="display:grid;grid-template-columns:28px 1fr 28px;gap:10px;align-items:center"><span class="mn">${d[1]}°</span><div class="rng"><i style="left:${(d[1]-lo)/(hi-lo)*100}%;right:${(hi-d[2])/(hi-lo)*100}%"></i></div><span>${d[2]}°</span></div></div>`).join('');
 document.querySelectorAll('.day').forEach(e=>e.style.gridTemplateColumns='54px 28px 1fr');
-const S=[["Limpieza de la tablet","fgalander/Varios","trabajando","14 min","var(--ok)"],["Tablero del taller","fgalander/Varios","trabajando","3 min","var(--ok)"],["Firmware nodo v2.3","fgalander/Roip","espera tu OK","hace 6 min","var(--wt)"],["Informe de ventas","sin repositorio","terminada","11:20","var(--st)"],["Notas de la reunión","sin repositorio","terminada","09:05","var(--st)"]];
-document.getElementById('ses').innerHTML=S.map(s=>`<div class="s" style="--c:${s[4]}"><i></i><div><b>${s[0]}</b><small>${s[1]}</small></div><div class="st">${s[2]}<span>${s[3]}</span></div></div>`).join('');
+const S=[["Limpieza de la tablet","fgalander/Varios","trabajando","14 min","var(--ok)","Optimizando apps del sistema"],["Tablero del taller","fgalander/Varios","trabajando","3 min","var(--ok)","Ajustando el diseño del clima"],["Firmware nodo v2.3","fgalander/Roip","espera tu OK","hace 6 min","var(--wt)","Pide permiso para subir los cambios"],["Informe de ventas","sin repositorio","terminada","11:20","var(--st)","Entregó el informe en PDF"],["Notas de la reunión","sin repositorio","terminada","09:05","var(--st)","Resumen enviado"]];
+document.getElementById('ses').innerHTML=S.map(s=>`<div class="s" style="--c:${s[4]}"><i></i><div><b>${s[0]}</b><em>${s[5]}</em><small>${s[1]}</small></div><div class="st">${s[2]}<span>${s[3]}</span></div></div>`).join('');
 const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const tick=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Cordoba'})),p=v=>String(v).padStart(2,'0');
  hh.textContent=p(n.getHours());mm.textContent=p(n.getMinutes());ss.textContent=p(n.getSeconds());dt.textContent=`${DN[n.getDay()]} ${n.getDate()} de ${MN[n.getMonth()]}`};
