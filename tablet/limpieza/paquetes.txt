@@ -30,3 +30,26 @@ com.google.android.apps.carrier.carrierwifi
 com.walmart.setup
 com.android.egg
 com.android.wallpaper.livepicker
+
+# --- Google que el usuario no usa (se quedan YouTube y Fotos) ---
+com.google.android.gm
+com.google.android.apps.docs
+com.google.android.apps.maps
+com.google.android.keep
+com.google.android.calendar
+
+# --- Apps instaladas por el usuario que no usa (estas se desinstalan del todo:
+#     se recuperan solo desde Play Store) ---
+# com.netflix.mediaclient
+# com.zhiliaoapp.musically
+# com.instagram.android
+# com.mercadolibre
+# com.miniclip.eightballpool
+# com.easybrain.sudoku.android
+# com.patreon.android
+# jbl.stc.com
+# com.google.android.apps.chromecast.app
+# com.google.android.apps.kids.familylink
+# ph.spacedesk.beta
+# com.ypcc.otgcamera
+# ar.com.racetec.monitor
