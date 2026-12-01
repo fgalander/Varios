@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero del taller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: panel always on, read from 2 m away
+   IDEA a station departure board: big clock, rows that change colour with state
+   PICTURE the clock + the GALACOM node board
+   COLOUR night #0b1726, ink #e8f0f8, sky #4fb3e8, orange #ff7a1a alert, green #3ecf8e ok
+   TYPE Outfit 600 display + Inter
+   LAYOUT 1280x800 landscape: left clock+weather, right nodes; bottom strip avisos / Claude / pendientes */
+:root{--bg:#0b1726;--panel:#122238;--line:#1e3350;--ink:#e8f0f8;--dim:#8ea3bb;--sky:#4fb3e8;--ok:#3ecf8e;--warn:#ff7a1a;--off:#5b6b80}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;padding:20px max(2.5vw,16px);display:grid;grid-template-rows:auto 1fr auto;gap:16px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:14px}
+header b{color:var(--ink);font:600 18px Outfit,sans-serif}
+.tag{border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+h2{font:600 15px Outfit,sans-serif;color:var(--dim);margin:0 0 12px;display:flex;justify-content:space-between}
+.clock{font:600 clamp(80px,11vw,150px)/1 Outfit,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.date{font-size:22px;color:var(--dim);margin-top:6px}
+.wx{display:flex;align-items:center;gap:18px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.wx .t{font:600 48px Outfit,sans-serif}
+.wx small{color:var(--dim);display:block}
+.days{display:flex;gap:18px;margin-left:auto;text-align:center;font-size:14px;color:var(--dim)}
+.days b{display:block;color:var(--ink);font-size:17px}
+.nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.node{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;background:#0f1d30;border-radius:10px;padding:12px 14px;border-left:4px solid var(--c)}
+.node i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.node b{font-weight:600;display:block}
+.node small{color:var(--dim);font-size:13px}
+.node em{font-style:normal;font-size:13px;color:var(--c);white-space:nowrap}
+.sum{display:flex;gap:22px;margin-bottom:14px;font:600 30px Outfit,sans-serif}
+.sum span{font:400 13px Inter;color:var(--dim);display:block}
+.bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+li:first-child{border-top:0}
+li time{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:none;background:var(--c)}
+.chk{width:16px;height:16px;border:2px solid var(--dim);border-radius:4px;flex:none;margin-top:3px}
+.done{color:var(--dim);text-decoration:line-through}.done .chk{background:var(--sky);border-color:var(--sky)}
+</style></head><body>
+<header><b>Taller · Tablero</b><span class="tag">Maqueta · datos de ejemplo</span><span>Wi-Fi ● Actualizado hace 10 s</span></header>
+<section class="top">
+ <div class="card">
+  <div class="clock" id="clk">18:42</div>
+  <div class="date">Martes 1 de diciembre</div>
+  <div class="wx"><div class="t">27°</div><div>Parcialmente nublado<small>Máx 30° · Mín 18° · Lluvia 10%</small></div>
+   <div class="days"><div>Mié<b>31°</b></div><div>Jue<b>24°</b></div><div>Vie<b>26°</b></div></div></div>
+ </div>
+ <div class="card">
+  <h2>Nodos GALACOM <span>RoIP</span></h2>
+  <div class="sum"><div>5<span>en línea</span></div><div style="color:var(--warn)">1<span>con aviso</span></div><div style="color:var(--off)">1<span>sin conexión</span></div></div>
+  <div class="nodes">
+   <div class="node" style="--c:var(--ok)"><i></i><div><b>Base central</b><small>Canal 1 · −62 dBm</small></div><em>en línea</em></div>
+   <div class="node" style="--c:var(--ok)"><i></i><div><b>Repetidora cerro</b><small>Canal 2 · −71 dBm</small></div><em>en línea</em></div>
+   <div class="node" style="--c:var(--warn)"><i></i><div><b>Móvil 03</b><small>Batería 11.2 V</small></div><em>batería baja</em></div>
+   <div class="node" style="--c:var(--ok)"><i></i><div><b>Planta norte</b><small>Canal 1 · −58 dBm</small></div><em>en línea</em></div>
+   <div class="node" style="--c:var(--ok)"><i></i><div><b>Garita acceso</b><small>Canal 3 · −66 dBm</small></div><em>en línea</em></div>
+   <div class="node" style="--c:var(--off)"><i></i><div><b>Depósito sur</b><small>Visto hace 2 h</small></div><em>sin conexión</em></div>
+  </div>
+ </div>
+</section>
+<section class="bottom">
+ <div class="card"><h2>Últimos avisos</h2><ul>
+  <li><i class="dot" style="--c:var(--warn)"></i><time>18:31</time>Móvil 03: batería baja</li>
+  <li><i class="dot" style="--c:var(--off)"></i><time>16:40</time>Depósito sur sin conexión</li>
+  <li><i class="dot" style="--c:var(--ok)"></i><time>15:02</time>Repetidora cerro reconectada</li></ul></div>
+ <div class="card"><h2>Sesiones de Claude</h2><ul>
+  <li><i class="dot" style="--c:var(--sky)"></i><span>Consola: filtros de avisos<br><small style="color:var(--dim)">Trabajando · 12 min</small></span></li>
+  <li><i class="dot" style="--c:var(--warn)"></i><span>Firmware nodo v2.3<br><small style="color:var(--dim)">Espera tu OK</small></span></li>
+  <li><i class="dot" style="--c:var(--ok)"></i><span>Tablet: limpieza<br><small style="color:var(--dim)">Terminada</small></span></li></ul></div>
+ <div class="card"><h2>Pendientes <span>2 de 4</span></h2><ul>
+  <li class="done"><i class="chk"></i>Limpiar la tablet</li>
+  <li><i class="chk"></i>Probar nodo en la camioneta</li>
+  <li><i class="chk"></i>Presupuesto para el cliente</li>
+  <li class="done"><i class="chk"></i>Pedir caja impresa</li></ul></div>
+</section>
+</body></html>
