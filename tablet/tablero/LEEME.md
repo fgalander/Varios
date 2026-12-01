@@ -8,3 +8,6 @@
   - Clima: lo lee del documento `clima/cordoba` de la base del artifact. Formato:
     `{actual:{temp,desc,icono,max,min,viento}, horas:[{h,t,icono}], dias:[{d,min,max,icono}], actualizado}`;
     icono = sol | parcial | nube | lluvia | tormenta | luna.
+- **Actualización del clima:** tarea programada "Clima del tablero de la tablet", cada 3 horas, en el entorno
+  "Tablero clima" (con acceso a api.open-meteo.com). Corre `clima.py` y escribe `clima/cordoba`.
+  Cada corrida gasta del uso de Claude como una sesión corta.
