@@ -1,81 +1,123 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tablero del taller</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Estación Claude</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: panel always on, read from 2 m away
-   IDEA a station departure board: big clock, rows that change colour with state
-   PICTURE the clock + the GALACOM node board
-   COLOUR night #0b1726, ink #e8f0f8, sky #4fb3e8, orange #ff7a1a alert, green #3ecf8e ok
-   TYPE Outfit 600 display + Inter
-   LAYOUT 1280x800 landscape: left clock+weather, right nodes; bottom strip avisos / Claude / pendientes */
-:root{--bg:#0b1726;--panel:#122238;--line:#1e3350;--ink:#e8f0f8;--dim:#8ea3bb;--sky:#4fb3e8;--ok:#3ecf8e;--warn:#ff7a1a;--off:#5b6b80}
+/* VOICE: cockpit HUD, always on, read from 2 m
+   IDEA a ship's bridge console: thin phosphor lines, corner brackets, segmented readouts
+   PICTURE the clock ring + the session telemetry rows
+   COLOUR black #03070a, phosphor cyan #39f3e0, amber #ffb020 needs you, violet #9d7bff Claude, dim #3c5a66
+   TYPE Orbitron for readouts, Rajdhani for text, Share Tech Mono for codes
+   LAYOUT 1280x800: top status rail; left clock+weather; right sessions; bottom rail usage/scheduled/artifacts */
+:root{--bg:#03070a;--ln:#12313a;--ln2:#1c4a55;--cy:#39f3e0;--am:#ffb020;--vi:#b49bff;--ink:#cfe9ee;--dim:#5d8794}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;padding:20px max(2.5vw,16px);display:grid;grid-template-rows:auto 1fr auto;gap:16px;overflow:hidden}
-header{display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:14px}
-header b{color:var(--ink);font:600 18px Outfit,sans-serif}
-.tag{border:1px solid var(--line);border-radius:99px;padding:3px 10px}
-.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-h2{font:600 15px Outfit,sans-serif;color:var(--dim);margin:0 0 12px;display:flex;justify-content:space-between}
-.clock{font:600 clamp(80px,11vw,150px)/1 Outfit,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.date{font-size:22px;color:var(--dim);margin-top:6px}
-.wx{display:flex;align-items:center;gap:18px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
-.wx .t{font:600 48px Outfit,sans-serif}
-.wx small{color:var(--dim);display:block}
-.days{display:flex;gap:18px;margin-left:auto;text-align:center;font-size:14px;color:var(--dim)}
-.days b{display:block;color:var(--ink);font-size:17px}
-.nodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.node{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;background:#0f1d30;border-radius:10px;padding:12px 14px;border-left:4px solid var(--c)}
-.node i{width:12px;height:12px;border-radius:50%;background:var(--c)}
-.node b{font-weight:600;display:block}
-.node small{color:var(--dim);font-size:13px}
-.node em{font-style:normal;font-size:13px;color:var(--c);white-space:nowrap}
-.sum{display:flex;gap:22px;margin-bottom:14px;font:600 30px Outfit,sans-serif}
-.sum span{font:400 13px Inter;color:var(--dim);display:block}
-.bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-ul{list-style:none;margin:0;padding:0}
-li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
-li:first-child{border-top:0}
-li time{color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
-.dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:none;background:var(--c)}
-.chk{width:16px;height:16px;border:2px solid var(--dim);border-radius:4px;flex:none;margin-top:3px}
-.done{color:var(--dim);text-decoration:line-through}.done .chk{background:var(--sky);border-color:var(--sky)}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.3 Rajdhani,sans-serif;padding:18px 22px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;overflow:hidden;
+ background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.mono{font-family:"Share Tech Mono",monospace}
+.rail{display:flex;align-items:center;gap:26px;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2);padding:7px 4px;font:14px "Share Tech Mono",monospace;color:var(--dim);background:rgba(3,7,10,.85)}
+.rail b{color:var(--cy);font-weight:400}
+.rail .r{margin-left:auto}
+.live{display:inline-block;width:8px;height:8px;background:var(--cy);margin-right:8px;box-shadow:0 0 8px var(--cy);animation:bl 1.6s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.main{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:14px}
+.fr{position:relative;background:rgba(5,14,18,.88);border:1px solid var(--ln2);padding:16px 18px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.fr::before,.fr::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--cy)}
+.fr::before{top:6px;left:6px;border-right:0;border-bottom:0}
+.fr::after{bottom:6px;right:6px;border-left:0;border-top:0}
+.hd{display:flex;justify-content:space-between;font:13px "Share Tech Mono",monospace;color:var(--dim);letter-spacing:.06em;margin-bottom:10px}
+.hd b{color:var(--cy);font-weight:400}
+.clockw{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center}
+.ring{width:240px;height:240px}
+.time{font:700 64px/1 Orbitron,sans-serif;color:#eafffb;text-shadow:0 0 18px rgba(57,243,224,.55);font-variant-numeric:tabular-nums}
+.sec{font:500 22px Orbitron;color:var(--cy)}
+.date{font:600 22px Rajdhani;margin-top:8px;color:var(--ink)}
+.coord{font:13px "Share Tech Mono";color:var(--dim);margin-top:4px}
+.wx{margin-top:12px;border-top:1px dashed var(--ln2);padding-top:12px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end}
+.wx .t{font:700 50px/1 Orbitron;color:var(--am);text-shadow:0 0 14px rgba(255,176,32,.45)}
+.wx .d{font-size:18px}.wx .d small{display:block;color:var(--dim);font:13px "Share Tech Mono"}
+.spark{grid-column:1/-1;height:74px;width:100%;display:block}
+.days{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);font:13px "Share Tech Mono";color:var(--dim)}
+.days b{display:block;font:500 18px Orbitron;color:var(--ink)}
+.ses{display:grid;gap:8px}
+.s{display:grid;grid-template-columns:6px 1fr auto;gap:14px;align-items:center;padding:10px 12px;border:1px solid var(--ln);background:rgba(10,24,30,.7)}
+.s>i{align-self:stretch;background:var(--c);box-shadow:0 0 10px var(--c)}
+.s b{font:700 19px Rajdhani;display:block;color:#eafcff}
+.s small{font:13px "Share Tech Mono";color:var(--dim)}
+.st{font:13px "Share Tech Mono";color:var(--c);text-align:right;white-space:nowrap}
+.st span{display:block;color:var(--dim);margin-top:3px}
+.bar{height:3px;background:var(--ln);margin-top:7px;position:relative}
+.bar::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c);box-shadow:0 0 6px var(--c)}
+.cnt{display:flex;gap:22px;margin-bottom:12px}
+.cnt div{font:700 34px/1 Orbitron;color:var(--c)}
+.cnt span{display:block;font:12px "Share Tech Mono";color:var(--dim);margin-top:4px}
+.bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.meter{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:8px 0 6px}
+.meter i{height:16px;background:var(--ln)}
+.meter i.on{background:var(--vi);box-shadow:0 0 6px var(--vi)}
+.kv{display:flex;justify-content:space-between;font:14px "Share Tech Mono";color:var(--dim);padding:5px 0;border-top:1px solid var(--ln)}
+.kv b{color:var(--ink);font-weight:400}
+.tagx{position:fixed;right:24px;bottom:4px;font:11px "Share Tech Mono";color:var(--dim)}
 </style></head><body>
-<header><b>Taller · Tablero</b><span class="tag">Maqueta · datos de ejemplo</span><span>Wi-Fi ● Actualizado hace 10 s</span></header>
-<section class="top">
- <div class="card">
-  <div class="clock" id="clk">18:42</div>
-  <div class="date">Martes 1 de diciembre</div>
-  <div class="wx"><div class="t">27°</div><div>Parcialmente nublado<small>Máx 30° · Mín 18° · Lluvia 10%</small></div>
-   <div class="days"><div>Mié<b>31°</b></div><div>Jue<b>24°</b></div><div>Vie<b>26°</b></div></div></div>
- </div>
- <div class="card">
-  <h2>Nodos GALACOM <span>RoIP</span></h2>
-  <div class="sum"><div>5<span>en línea</span></div><div style="color:var(--warn)">1<span>con aviso</span></div><div style="color:var(--off)">1<span>sin conexión</span></div></div>
-  <div class="nodes">
-   <div class="node" style="--c:var(--ok)"><i></i><div><b>Base central</b><small>Canal 1 · −62 dBm</small></div><em>en línea</em></div>
-   <div class="node" style="--c:var(--ok)"><i></i><div><b>Repetidora cerro</b><small>Canal 2 · −71 dBm</small></div><em>en línea</em></div>
-   <div class="node" style="--c:var(--warn)"><i></i><div><b>Móvil 03</b><small>Batería 11.2 V</small></div><em>batería baja</em></div>
-   <div class="node" style="--c:var(--ok)"><i></i><div><b>Planta norte</b><small>Canal 1 · −58 dBm</small></div><em>en línea</em></div>
-   <div class="node" style="--c:var(--ok)"><i></i><div><b>Garita acceso</b><small>Canal 3 · −66 dBm</small></div><em>en línea</em></div>
-   <div class="node" style="--c:var(--off)"><i></i><div><b>Depósito sur</b><small>Visto hace 2 h</small></div><em>sin conexión</em></div>
+<div class="rail"><span><span class="live"></span><b>ESTACIÓN CLAUDE</b></span><span>NODO TAB-08</span><span>RED <b>OK</b></span><span>SYNC <b id="sync">00:10</b></span><span class="r">MAQUETA · DATOS DE EJEMPLO</span></div>
+<div class="main">
+ <div class="fr">
+  <div class="hd"><span>// CRONO LOCAL</span><b>UTC−3</b></div>
+  <div class="clockw">
+   <svg class="ring" id="ring" viewBox="0 0 240 240"></svg>
+   <div><div class="time" id="hm">18:42</div><div class="sec mono" id="ss">:07</div>
+    <div class="date" id="dt">Martes 1 de diciembre</div>
+    <div class="coord">CÓRDOBA · 31°25′S 64°11′O · 390 m</div></div>
+  </div>
+  <div class="wx">
+   <div class="t">29°</div><div class="d">Despejado, viento norte<small>MÁX 33° · MÍN 19° · HUM 38% · VIENTO N 14 km/h</small></div>
+   <svg class="spark" id="sp"></svg>
+   <div class="days"><div>MIÉ<b>34°</b></div><div>JUE<b>27°</b></div><div>VIE<b>25°</b></div><div>SÁB<b>30°</b></div></div>
   </div>
  </div>
-</section>
-<section class="bottom">
- <div class="card"><h2>Últimos avisos</h2><ul>
-  <li><i class="dot" style="--c:var(--warn)"></i><time>18:31</time>Móvil 03: batería baja</li>
-  <li><i class="dot" style="--c:var(--off)"></i><time>16:40</time>Depósito sur sin conexión</li>
-  <li><i class="dot" style="--c:var(--ok)"></i><time>15:02</time>Repetidora cerro reconectada</li></ul></div>
- <div class="card"><h2>Sesiones de Claude</h2><ul>
-  <li><i class="dot" style="--c:var(--sky)"></i><span>Consola: filtros de avisos<br><small style="color:var(--dim)">Trabajando · 12 min</small></span></li>
-  <li><i class="dot" style="--c:var(--warn)"></i><span>Firmware nodo v2.3<br><small style="color:var(--dim)">Espera tu OK</small></span></li>
-  <li><i class="dot" style="--c:var(--ok)"></i><span>Tablet: limpieza<br><small style="color:var(--dim)">Terminada</small></span></li></ul></div>
- <div class="card"><h2>Pendientes <span>2 de 4</span></h2><ul>
-  <li class="done"><i class="chk"></i>Limpiar la tablet</li>
-  <li><i class="chk"></i>Probar nodo en la camioneta</li>
-  <li><i class="chk"></i>Presupuesto para el cliente</li>
-  <li class="done"><i class="chk"></i>Pedir caja impresa</li></ul></div>
-</section>
+ <div class="fr">
+  <div class="hd"><span>// SESIONES CLAUDE</span><b>5 ACTIVAS</b></div>
+  <div class="cnt"><div style="--c:var(--cy)">2<span>TRABAJANDO</span></div><div style="--c:var(--am)">1<span>ESPERA TU OK</span></div><div style="--c:var(--dim)">2<span>TERMINADAS HOY</span></div></div>
+  <div class="ses" id="ses"></div>
+ </div>
+</div>
+<div class="bot">
+ <div class="fr"><div class="hd"><span>// USO SEMANAL</span><b>62%</b></div>
+  <div class="meter" id="mt"></div>
+  <div class="kv">REINICIA<b>JUE 09:00</b></div><div class="kv">SESIONES HOY<b>7</b></div></div>
+ <div class="fr"><div class="hd"><span>// TAREAS PROGRAMADAS</span><b>3</b></div>
+  <div class="kv">Resumen de la mañana<b>08:41</b></div><div class="kv">Revisar repos<b>13:17</b></div><div class="kv">Respaldo semanal<b>DOM 22:00</b></div></div>
+ <div class="fr"><div class="hd"><span>// ARTIFACTS RECIENTES</span><b>4</b></div>
+  <div class="kv">Tablero del taller<b>HOY</b></div><div class="kv">Presupuesto cliente<b>AYER</b></div><div class="kv">Guía de la tablet<b>LUN</b></div></div>
+</div>
+<script>{
+const S=[
+ {t:"Limpieza de la tablet",r:"fgalander/Varios",s:"TRABAJANDO",c:"var(--cy)",e:"14 min",p:70},
+ {t:"Tablero del taller",r:"fgalander/Varios",s:"TRABAJANDO",c:"var(--cy)",e:"3 min",p:25},
+ {t:"Firmware nodo v2.3",r:"fgalander/Roip",s:"ESPERA TU OK",c:"var(--am)",e:"hace 6 min",p:90},
+ {t:"Informe de ventas",r:"sin repo",s:"TERMINADA",c:"var(--dim)",e:"11:20",p:100},
+ {t:"Notas de la reunión",r:"sin repo",s:"TERMINADA",c:"var(--dim)",e:"09:05",p:100}];
+document.getElementById('ses').innerHTML=S.map(x=>`<div class="s" style="--c:${x.c}"><i></i><div><b>${x.t}</b><small>${x.r}</small><div class="bar" style="--p:${x.p}%"></div></div><div class="st">${x.s}<span>${x.e}</span></div></div>`).join('');
+document.getElementById('mt').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<12?'on':''}"></i>`).join('');
+const H=[19,19,20,23,26,29,31,33,32,30,26,22],sp=document.getElementById('sp');
+const dsp=()=>{const W=sp.clientWidth,Hh=sp.clientHeight,mn=17,mx=35,x=i=>8+i*(W-16)/(H.length-1),y=v=>Hh-14-(v-mn)/(mx-mn)*(Hh-24);
+ const pts=H.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+ sp.innerHTML=`<polyline points="${pts}" fill="none" stroke="#ffb020" stroke-width="2"/>`+H.map((v,i)=>i%3==0?`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#ffb020"/><text x="${x(i)}" y="${Hh-1}" fill="#5d8794" font-family="Share Tech Mono" font-size="11" text-anchor="middle">${String(6+i*1.5|0).padStart(2,'0')}h</text>`:'').join('')};
+const ro=new ResizeObserver(dsp);ro.observe(sp);
+const ring=document.getElementById('ring');
+const DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const tick=()=>{const n=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Cordoba'}));
+ const h=n.getHours(),m=n.getMinutes(),s=n.getSeconds();
+ document.getElementById('hm').textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+ document.getElementById('ss').textContent=':'+String(s).padStart(2,'0');
+ document.getElementById('dt').textContent=DN[n.getDay()]+' '+n.getDate()+' de '+MN[n.getMonth()];
+ let g='';for(let i=0;i<60;i++){const a=i/60*2*Math.PI-Math.PI/2,on=i<=s,r1=i%5?104:98,r2=114;
+  g+=`<line x1="${120+r1*Math.cos(a)}" y1="${120+r1*Math.sin(a)}" x2="${120+r2*Math.cos(a)}" y2="${120+r2*Math.sin(a)}" stroke="${on?'#39f3e0':'#1c4a55'}" stroke-width="${i%5?2:3}"/>`}
+ const ha=((h%12)+m/60)/12*2*Math.PI-Math.PI/2,ma=(m/60)*2*Math.PI-Math.PI/2;
+ g+=`<circle cx="120" cy="120" r="84" fill="none" stroke="#12313a"/><circle cx="120" cy="120" r="62" fill="none" stroke="#12313a" stroke-dasharray="2 6"/>`;
+ g+=`<line x1="120" y1="120" x2="${120+50*Math.cos(ha)}" y2="${120+50*Math.sin(ha)}" stroke="#cfe9ee" stroke-width="4"/>`;
+ g+=`<line x1="120" y1="120" x2="${120+76*Math.cos(ma)}" y2="${120+76*Math.sin(ma)}" stroke="#39f3e0" stroke-width="2"/><circle cx="120" cy="120" r="5" fill="#03070a" stroke="#39f3e0" stroke-width="2"/>`;
+ ring.innerHTML=g};
+tick();setInterval(tick,1000);
+}</script>
 </body></html>
